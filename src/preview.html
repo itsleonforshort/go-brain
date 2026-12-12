@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>GO Brain, full app preview</title>
+<link rel="icon" href="{{MARK}}">
+<style>{{CSS}}</style>
+</head>
+<body class="app">
+
+<aside class="side" aria-label="GO Brain">
+  <a class="brand" href="#ask"><img src="{{MARK}}" alt="GO Destinations" width="36" height="36"><span>GO Brain</span></a>
+  <nav class="side-nav" aria-label="Sections">
+    <a href="#ask" data-nav="ask">{{icon:chat-circle-dots}}<span>Ask GO</span></a>
+    <a href="#dashboards" data-nav="dashboards">{{icon:chart-bar}}<span>Dashboards</span></a>
+    <a href="#automations" data-nav="automations">{{icon:pulse}}<span>Automations</span></a>
+    <a href="#hq" data-nav="hq">{{icon:users-three}}<span>AI HQ</span></a>
+    <a href="#requests" data-nav="requests">{{icon:kanban}}<span>Requests</span></a>
+    <a href="#guides" data-nav="guides">{{icon:book-open-text}}<span>Guides</span></a>
+    <a href="#log" data-nav="log">{{icon:list-magnifying-glass}}<span>Question log</span></a>
+  </nav>
+  <div class="side-foot">
+    <p class="sample-flag">Preview of the finished app. Every number and name is sample data.</p>
+    <div class="me"><span class="me-initials" aria-hidden="true">LE</span><span><strong>Leon</strong><small>Admin</small></span></div>
+  </div>
+</aside>
+
+<main class="views">
+
+  <!-- Ask GO -->
+  <section class="view view-ask" data-view="ask" aria-labelledby="ask-title">
+    <div class="ask-stage">
+      <canvas class="ask-canvas" aria-hidden="true"></canvas>
+      <img class="brain-fallback" src="{{MARK}}" alt="" hidden>
+    </div>
+    <div class="panel">
+      <div class="panel-top">
+        <img src="{{MARK}}" alt="" width="24" height="24">
+        <h2 id="ask-title">Ask GO</h2>
+        <span class="panel-tag">Sample data</span>
+      </div>
+      <div class="thread" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="welcome">
+          <h3>Good morning, Leon. What do you want to know?</h3>
+          <div class="starters"></div>
+        </div>
+      </div>
+      <form class="composer" autocomplete="off">
+        <label for="q" class="sr-only">Your question for GO Brain</label>
+        <textarea id="q" rows="2" placeholder="Ask about leases, NAD reports, automations or people"></textarea>
+        <div class="composer-row">
+          <span class="composer-hint">Enter to send. Shift and Enter for a new line.</span>
+          <button type="submit" class="send" aria-label="Send question" disabled>{{icon:arrow-up}}</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dashboards -->
+  <section class="view" data-view="dashboards" aria-labelledby="dash-title" hidden>
+    <header class="view-head">
+      <h1 id="dash-title">Dashboards</h1>
+      <div class="seg" role="group" aria-label="Time range">
+        <button type="button" class="seg-btn" aria-pressed="false" data-range="3">Last 3 months</button>
+        <button type="button" class="seg-btn" aria-pressed="true" data-range="6">Last 6 months</button>
+      </div>
+    </header>
+    <div class="tiles" id="tiles"></div>
+    <div class="dash-grid">
+      <figure class="chart-card">
+        <figcaption><h2>Leases reviewed per month</h2><p>Hover a bar for the numbers.</p></figcaption>
+        <div class="chart" id="chart-leases"></div>
+      </figure>
+      <figure class="chart-card">
+        <figcaption><h2>Missed Next Action Dates per weekday</h2><p>All program managers, last 4 weeks.</p></figcaption>
+        <div class="chart" id="chart-nad"></div>
+      </figure>
+      <div class="chart-card stuck">
+        <h2>Leases waiting longest</h2>
+        <table class="answer-table">
+          <thead><tr><th scope="col">Lease</th><th scope="col">Reviewer</th><th scope="col" class="num">Working days</th></tr></thead>
+          <tbody>
+            <tr><td>Hartwell Commons, 4B</td><td>Danielle Okafor</td><td class="num">3</td></tr>
+            <tr><td>Lakeside Terrace, 212</td><td>Marco Villanueva</td><td class="num">2</td></tr>
+            <tr><td>Bramble Court, 9</td><td>Priya Raman</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automations -->
+  <section class="view" data-view="automations" aria-labelledby="auto-title" hidden>
+    <header class="view-head">
+      <h1 id="auto-title">Automations</h1>
+      <p class="view-sub">Every GO automation, whether it is on, and how its last 20 runs went.</p>
+    </header>
+    <div class="auto-list" id="auto-list"></div>
+  </section>
+
+  <!-- AI HQ -->
+  <section class="view" data-view="hq" aria-labelledby="hq-title" hidden>
+    <header class="view-head">
+      <h1 id="hq-title">AI HQ</h1>
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" class="seg-btn" aria-pressed="true" data-team="all">Everyone</button>
+        <button type="button" class="seg-btn" aria-pressed="false" data-team="online">Online now</button>
+        <button type="button" class="seg-btn" aria-pressed="false" data-team="Lease team">Lease team</button>
+        <button type="button" class="seg-btn" aria-pressed="false" data-team="Program managers">Program managers</button>
+      </div>
+    </header>
+    <p class="view-sub">One character for each GO employee. Online status comes from Microsoft Teams. Click a character to chat with that person's AI helper.</p>
+    <div class="hq-grid" id="hq-grid"></div>
+  </section>
+
+  <!-- Requests -->
+  <section class="view" data-view="requests" aria-labelledby="req-title" hidden>
+    <header class="view-head">
+      <h1 id="req-title">Automation requests</h1>
+      <button type="button" class="btn-primary btn-small">{{icon:plus}} Suggest an automation</button>
+    </header>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- Guides -->
+  <section class="view" data-view="guides" aria-labelledby="guides-title" hidden>
+    <header class="view-head">
+      <h1 id="guides-title">Guides</h1>
+    </header>
+    <div class="search">
+      {{icon:magnifying-glass}}
+      <label for="guide-q" class="sr-only">Search the guides</label>
+      <input id="guide-q" type="search" placeholder="Search the guides, for example Do Manually">
+    </div>
+    <div class="guides" id="guides"></div>
+  </section>
+
+  <!-- Question log -->
+  <section class="view" data-view="log" aria-labelledby="log-title" hidden>
+    <header class="view-head">
+      <h1 id="log-title">Question log</h1>
+      <p class="view-sub">Only admins see this page.</p>
+    </header>
+    <div class="tiles tiles-3" id="log-tiles"></div>
+    <div class="chart-card">
+      <h2>Latest questions</h2>
+      <table class="answer-table log-table" id="log-table"></table>
+    </div>
+  </section>
+</main>
+
+<!-- AI HQ chat drawer -->
+<div class="drawer-scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-labelledby="drawer-name" hidden>
+  <header class="drawer-head">
+    <canvas class="drawer-face" width="96" height="96" aria-hidden="true"></canvas>
+    <div>
+      <h2 id="drawer-name"></h2>
+      <p id="drawer-role"></p>
+    </div>
+    <button type="button" class="icon-btn" id="drawer-close" aria-label="Close">{{icon:x}}</button>
+  </header>
+  <p class="drawer-note" id="drawer-note"></p>
+  <div class="drawer-thread" id="drawer-thread" role="log" aria-live="polite"></div>
+  <div class="drawer-foot">
+    <div class="chips" id="drawer-chips"></div>
+    <form class="composer drawer-composer" id="drawer-form" autocomplete="off">
+      <label for="drawer-q" class="sr-only">Your question for this AI helper</label>
+      <textarea id="drawer-q" rows="1" placeholder="Ask this helper a question"></textarea>
+      <button type="submit" class="send" aria-label="Send question">{{icon:arrow-up}}</button>
+    </form>
+    <a class="teams-link" id="drawer-teams" href="#hq">{{icon:microsoft-teams-logo}} Message in Teams</a>
+  </div>
+</aside>
+
+<script>{{JS}}</script>
+</body>
+</html>

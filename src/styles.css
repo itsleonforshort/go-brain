@@ -1,0 +1,334 @@
+/* GO Brain, Ask GO preview.
+   Brand: GO blue #3A5D83 and GO orange #ED8F2B from the GO logo; Open Sans from godestinationservices.com.
+   Shapes: surfaces and clickable cards use a 16px radius; buttons and chips are full pills. Nothing else.
+   Theme: dark only, so the particle brain can glow. */
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url(../node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url(../node_modules/@fontsource-variable/open-sans/files/open-sans-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../node_modules/@fontsource/chivo-mono/files/chivo-mono-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../node_modules/@fontsource/chivo-mono/files/chivo-mono-latin-500-normal.woff2) format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a1220;
+  --surface: rgb(13 23 38 / 0.74);
+  --surface-solid: #0f1a2b;
+  --ink: #eaf1fa;
+  --ink-2: #b4c3d5;
+  --ink-3: #8a9db4;
+  --line: rgb(234 241 250 / 0.1);
+  --go-blue: #3a5d83;
+  --go-blue-hi: #4c74a1;
+  --orange: #ed8f2b;
+  --orange-ink: #1c1206;
+  --radius: 16px;
+  --sans: 'Open Sans', system-ui, sans-serif;
+  --mono: 'Chivo Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 68px;
+  /* layers: 0 giant hero words, 1 brain, 2 page content, 3 nav */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(60vw 60vw at 50% 42%, rgb(58 93 131 / 0.32), transparent 62%),
+    radial-gradient(40vw 22vw at 50% 92%, rgb(237 143 43 / 0.1), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* ---------- brain layer ---------- */
+#brain {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+}
+.brain-fallback {
+  position: fixed; z-index: 0; left: 50%; top: 46%;
+  width: min(36vw, 260px); translate: -50% -50%; opacity: 0.9;
+}
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 3;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(16px, 4vw, 48px);
+  background: linear-gradient(to bottom, rgb(10 18 32 / 0.85), rgb(10 18 32 / 0));
+}
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.brand img { width: 36px; height: 36px; }
+.brand span { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+.nav-link {
+  color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line);
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.nav-link:hover { background: rgb(234 241 250 / 0.06); border-color: rgb(234 241 250 / 0.2); }
+
+main { position: relative; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: calc(var(--nav-h) + 24px) clamp(16px, 4vw, 48px) clamp(28px, 5vh, 56px);
+  overflow: hidden;
+}
+.hero-word {
+  align-self: center;
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(56px, 9.6vw, 188px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-align: center;
+  color: rgb(234 241 250 / 0.8);
+  white-space: nowrap;
+  user-select: none;
+  /* the brain sits in front of the words, as in the reference */
+  position: relative; z-index: 0;
+  translate: 0 -2vh;
+}
+.hero-word .dots { color: var(--orange); }
+.hero-copy {
+  position: relative; z-index: 2;
+  display: flex; justify-content: center;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 22px 14px 26px; border-radius: 999px;
+  background: var(--orange); color: var(--orange-ink);
+  font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
+  transition: translate 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.btn-primary svg { width: 18px; height: 18px; }
+.btn-primary:hover { background: #f29d42; translate: 0 -1px; }
+.btn-primary:active { translate: 0 1px; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-word, .hero-copy {
+      animation: hero-out linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 70%;
+    }
+  }
+}
+@keyframes hero-out {
+  to { opacity: 0; translate: 0 -12vh; filter: blur(6px); }
+}
+
+/* ---------- ask ---------- */
+.ask {
+  position: relative; z-index: 2;
+  min-height: 100dvh;
+  display: grid; justify-items: center; align-items: start;
+  padding: calc(var(--nav-h) + 12px) clamp(12px, 3vw, 32px) clamp(16px, 3vh, 32px);
+}
+
+/* The panel sits in the middle, over the brain. It is see-through enough that the brain's activity
+   glows behind it while GO Brain thinks. */
+.panel {
+  position: sticky; top: calc(var(--nav-h) + 12px);
+  width: min(780px, 100%);
+  height: calc(100dvh - var(--nav-h) - 28px);
+  max-height: 960px;
+  display: grid; grid-template-rows: auto 1fr auto;
+  background: linear-gradient(to bottom, rgb(12 21 36 / 0.58), rgb(9 16 28 / 0.78));
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgb(234 241 250 / 0.09);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgb(234 241 250 / 0.07), 0 40px 120px rgb(2 8 18 / 0.55);
+  overflow: hidden;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .panel { background: var(--surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.panel-top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 22px 6px;
+}
+.panel-top img { width: 24px; height: 24px; }
+.panel-top h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.panel-tag { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+
+.thread {
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 18px clamp(18px, 3vw, 34px) 8px;
+  display: flex; flex-direction: column; gap: 24px;
+  scrollbar-width: thin; scrollbar-color: rgb(234 241 250 / 0.18) transparent;
+}
+
+/* empty state: the question and four starting cards, in the middle of the panel */
+.welcome { margin: auto 0; display: grid; gap: 22px; justify-items: center; text-align: center; padding: 12px 0 20px; }
+.welcome h3 { margin: 0; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+.starters { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
+.starter {
+  font: inherit; color: var(--ink); cursor: pointer; text-align: left;
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: 12px; row-gap: 10px; align-items: start;
+  padding: 16px 18px; min-height: 108px;
+  background: rgb(234 241 250 / 0.035);
+  border: 1px solid rgb(234 241 250 / 0.08); border-radius: var(--radius);
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), translate 0.25s var(--ease);
+}
+.starter svg { grid-row: 1 / span 2; width: 22px; height: 22px; color: var(--orange); margin-top: 1px; }
+.starter-q { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.starter-src { align-self: end; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+.starter:hover { background: rgb(58 93 131 / 0.25); border-color: rgb(237 143 43 / 0.45); translate: 0 -2px; }
+.starter:active { translate: 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--ink);
+  text-align: left; text-wrap: balance; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px;
+  background: rgb(58 93 131 / 0.22); border: 1px solid rgb(76 116 161 / 0.45);
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), translate 0.25s var(--ease);
+}
+.chip:hover { background: rgb(58 93 131 / 0.4); border-color: rgb(76 116 161 / 0.8); }
+.chip:active { translate: 0 1px; }
+.chip svg { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; color: var(--orange); }
+
+/* messages */
+.msg { display: grid; gap: 10px; }
+.msg-user {
+  justify-self: end; max-width: 85%;
+  overflow-wrap: anywhere; white-space: pre-wrap;
+  background: var(--go-blue); color: #f4f8fc;
+  padding: 10px 16px; border-radius: var(--radius);
+  font-weight: 500;
+}
+.msg-bot { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: start; }
+.msg-bot > img { width: 28px; height: 28px; margin-top: 1px; }
+.bot-body { display: grid; gap: 12px; min-width: 0; }
+.bot-body p { margin: 0; }
+.bot-body ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink); }
+.bot-body li::marker { color: var(--orange); }
+
+.answer-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.answer-table th {
+  text-align: left; font-weight: 600; color: var(--ink-3); font-size: 12.5px;
+  padding: 0 10px 8px 0; border-bottom: 1px solid var(--line);
+}
+.answer-table td { padding: 8px 10px 0 0; color: var(--ink); }
+.answer-table .num { font-family: var(--mono); text-align: right; padding-right: 0; padding-left: 10px; }
+.answer-table th.num { font-family: var(--sans); }
+
+.status-list { display: grid; gap: 12px; }
+.status-row { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; }
+.status-name { font-weight: 600; }
+.status-note { grid-column: 2; color: var(--ink-2); font-size: 14px; }
+.state {
+  grid-row: span 2; align-self: start; margin-top: 2px;
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  padding: 2px 10px; border-radius: 999px;
+}
+.state-on { background: rgb(237 143 43 / 0.16); color: #f6b26a; }
+.state-off { background: rgb(234 241 250 / 0.07); color: var(--ink-3); }
+
+.sources { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-3); font-family: var(--mono); font-size: 12px; }
+.sources span { display: inline-flex; align-items: center; gap: 6px; }
+.sources svg { width: 14px; height: 14px; }
+
+/* the three orange dots from the GO logo, used while GO Brain is thinking */
+.typing { display: inline-flex; gap: 6px; padding: 9px 0; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+@media (prefers-reduced-motion: no-preference) {
+  .typing i { animation: dot 1.1s var(--ease) infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.15s; }
+  .typing i:nth-child(3) { animation-delay: 0.3s; }
+  .reveal { animation: reveal 0.5s var(--ease) both; }
+}
+@keyframes dot { 0%, 100% { opacity: 0.35; translate: 0 0; } 40% { opacity: 1; translate: 0 -4px; } }
+@keyframes reveal { from { opacity: 0; translate: 0 6px; } }
+
+/* composer: a roomy box with the send button in its own row */
+.composer {
+  display: grid; gap: 6px;
+  margin: 6px clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px);
+  padding: 14px 14px 10px 18px;
+  background: rgb(5 10 19 / 0.7);
+  border: 1px solid rgb(234 241 250 / 0.1); border-radius: var(--radius);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.composer:focus-within { border-color: rgb(237 143 43 / 0.65); box-shadow: 0 0 0 4px rgb(237 143 43 / 0.08); }
+.composer textarea {
+  resize: none; border: 0; outline: 0; background: transparent;
+  color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5;
+  padding: 0; max-height: 160px; min-height: 48px;
+  field-sizing: content;
+}
+.composer textarea::placeholder { color: var(--ink-3); }
+.composer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.composer-hint { font-size: 12px; color: var(--ink-3); }
+.send {
+  flex: none; width: 38px; height: 38px; border-radius: 999px; border: 0; cursor: pointer;
+  display: grid; place-items: center;
+  background: var(--orange); color: var(--orange-ink);
+  transition: translate 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.send { margin-left: auto; }
+.send svg { width: 19px; height: 19px; }
+.send:active { translate: 0 1px; }
+.send:disabled { background: transparent; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
+
+footer {
+  position: relative; z-index: 2;
+  padding: 20px clamp(16px, 4vw, 48px) 28px;
+  color: var(--ink-3); font-size: 13px;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 767px) {
+  .hero { grid-template-rows: 1fr auto; }
+  .hero-word { white-space: normal; font-size: clamp(52px, 17vw, 96px); text-align: left; translate: 0 18vh; }
+  .panel { height: calc(100dvh - var(--nav-h) - 20px); }
+  .starters { grid-template-columns: 1fr; }
+  .starter { min-height: 0; }
+  .composer-hint { display: none; }
+}

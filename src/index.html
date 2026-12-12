@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>GO Brain</title>
+<link rel="icon" href="{{MARK}}">
+<style>{{CSS}}</style>
+</head>
+<body>
+<canvas id="brain" aria-hidden="true"></canvas>
+<img class="brain-fallback" src="{{MARK}}" alt="" hidden>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="{{MARK}}" alt="GO Destinations" width="36" height="36"><span>GO Brain</span></a>
+  <a class="nav-link" href="#ask">Ask GO</a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <h1 class="hero-word">hello, i'm go brain<span class="dots" aria-hidden="true">...</span></h1>
+    <div class="hero-copy">
+      <a class="btn-primary" href="#ask">Ask GO {{icon:arrow-down}}</a>
+    </div>
+  </section>
+
+  <section class="ask" id="ask" aria-labelledby="ask-title">
+    <div class="panel">
+      <div class="panel-top">
+        <img src="{{MARK}}" alt="" width="24" height="24">
+        <h2 id="ask-title">Ask GO</h2>
+        <span class="panel-tag">Sample data</span>
+      </div>
+      <div class="thread" id="thread" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="welcome" id="welcome">
+          <h3>What do you want to know?</h3>
+          <div class="starters"></div>
+        </div>
+      </div>
+      <form class="composer" id="composer" autocomplete="off">
+        <label for="q" class="sr-only">Your question for GO Brain</label>
+        <textarea id="q" rows="2" placeholder="Ask about leases, NAD reports, automations or people"></textarea>
+        <div class="composer-row">
+          <span class="composer-hint">Enter to send. Shift and Enter for a new line.</span>
+          <button type="submit" class="send" id="send" aria-label="Send question" disabled>{{icon:arrow-up}}</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>GO Destination Services. An internal preview for GO staff.</footer>
+
+<script>{{JS}}</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# secrets and local settings
+.mcp.json
+.env
+.env.*
+*.key
+*.pem
+.claude/settings.local.json
+
+# installed packages
+node_modules/
+
+# local tool settings
+.impeccable/
+
+# head-scan experiment, kept locally, not part of the app
+src/portrait.js
+src/head-data.js
+tools/
+assets/head/
