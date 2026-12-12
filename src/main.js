@@ -35,3 +35,14 @@ initChat(document.getElementById('ask'), {
     }
   },
 });
+
+// the sidebar marks Home while the big words fill the screen, and Ask GO once the chat is in view
+const homeLink = document.querySelector('[data-nav="top"]');
+const askLink = document.querySelector('[data-nav="ask"]');
+function markSection() {
+  const atAsk = window.scrollY > hero.offsetHeight * 0.5;
+  (atAsk ? askLink : homeLink).setAttribute('aria-current', 'page');
+  (atAsk ? homeLink : askLink).removeAttribute('aria-current');
+}
+window.addEventListener('scroll', markSection, { passive: true });
+markSection();
