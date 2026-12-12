@@ -1,6 +1,7 @@
 // The landing page: the particle brain hero, then the Ask GO chat.
 import { createBrainScene } from './brain.js';
 import { initChat, reduced } from './chat.js';
+import { initThemeButton, onThemeChange, isLight } from './theme.js';
 
 const MARK = document.querySelector('.brand img').src;
 const hero = document.getElementById('top');
@@ -20,7 +21,10 @@ if (!brain) {
 } else {
   window.addEventListener('pointermove', (e) => brain.setPointer(e.clientX, e.clientY, e.pointerType === 'mouse'), { passive: true });
   document.documentElement.addEventListener('pointerleave', () => brain.setPointer(0, 0, false));
+  brain.setTheme(isLight());
+  onThemeChange((light) => brain.setTheme(light));
 }
+initThemeButton(document.getElementById('theme'));
 
 initChat(document.getElementById('ask'), {
   brain,

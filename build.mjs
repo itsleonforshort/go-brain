@@ -11,7 +11,7 @@ const iconSvg = (name) => readFileSync(path.join(here, 'node_modules/@phosphor-i
   .trim().replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 
 const PAGES = [
-  { html: 'src/index.html', js: 'src/main.js', css: 'src/styles.css', out: ['dist/index.html', '../Open GO Brain App.html'] },
+  { html: 'src/index.html', js: 'src/main.js', css: 'src/styles.css', out: ['dist/index.html', '../Open GO Brain App.html'], app: ['app.html', 'GO%20Brain%20-%20Full%20App%20Preview.html'] },
   { html: 'src/preview.html', js: 'src/preview.js', css: 'src/preview.css', out: ['dist/app.html', '../GO Brain - Full App Preview.html'] },
 ];
 
@@ -33,9 +33,10 @@ for (const p of PAGES) {
     .replace('{{CSS}}', () => css.outputFiles[0].text)
     .replace('{{JS}}', () => jsText);
   mkdirSync(path.join(here, 'dist'), { recursive: true });
-  for (const o of p.out) {
+  p.out.forEach((o, i) => {
     const out = path.resolve(here, o);
-    writeFileSync(out, html);
+    // the landing page's sidebar links open the full app next to it: app.html in dist, the preview file in the project folder
+    writeFileSync(out, p.app ? html.replaceAll('{{APP}}', p.app[i]) : html);
     console.log('written', out, Math.round(html.length / 1024) + ' KB');
-  }
+  });
 }

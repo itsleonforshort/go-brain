@@ -1,6 +1,7 @@
 // Full app preview: how GO Brain could look when every feature is built. All data here is sample data.
 import { createBrainScene } from './brain.js';
 import { initChat, reduced, el, icon, wait, typeInto, typingDots } from './chat.js';
+import { initThemeButton, onThemeChange, isLight } from './theme.js';
 import iconWarning from '@phosphor-icons/core/assets/regular/warning-circle.svg';
 import iconCheck from '@phosphor-icons/core/assets/regular/check-circle.svg';
 import iconClock from '@phosphor-icons/core/assets/regular/clock.svg';
@@ -25,7 +26,10 @@ else {
     brain.setPointer(e.clientX - r.left, e.clientY - r.top, e.pointerType === 'mouse' && e.clientX < r.right);
   }, { passive: true });
   askView.addEventListener('pointerleave', () => brain.setPointer(0, 0, false));
+  brain.setTheme(isLight());
+  onThemeChange((light) => brain.setTheme(light));
 }
+initThemeButton($('#theme'));
 const hour = new Date().getHours();
 $('.welcome h3', askView).textContent = `${hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'}, Leon. What do you want to know?`;
 initChat(askView, { brain, mark: MARK });
@@ -250,7 +254,8 @@ function drawFace(ctx, dots, size, status, t) {
     let a = d.b * (on ? 0.95 : away ? 0.55 : 0.3);
     if (on && !reduced) a *= 0.75 + 0.25 * Math.sin(t * 2.2 + d.r * 12);
     const spark = on && d.r > 0.965;
-    ctx.fillStyle = spark ? `rgba(237,143,43,${0.6 + 0.4 * Math.sin(t * 3 + d.r * 40)})` : on ? `rgba(234,241,250,${a})` : `rgba(122,156,196,${a})`;
+    const ink = isLight() ? (on ? '19,42,69' : '76,116,161') : (on ? '234,241,250' : '122,156,196');
+    ctx.fillStyle = spark ? `rgba(237,143,43,${0.6 + 0.4 * Math.sin(t * 3 + d.r * 40)})` : `rgba(${ink},${a})`;
     ctx.beginPath();
     ctx.arc(d.x, d.y, size / 64, 0, Math.PI * 2);
     ctx.fill();
@@ -274,6 +279,7 @@ const hq = (() => {
     },
   };
 })();
+onThemeChange(() => hq.cards.forEach((c) => drawFace(c.ctx, c.dots, c.size, c.p.status, 0)));
 
 function buildHQ() {
   const grid = $('#hq-grid');

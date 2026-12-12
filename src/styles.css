@@ -1,7 +1,9 @@
 /* GO Brain, Ask GO preview.
    Brand: GO blue #3A5D83 and GO orange #ED8F2B from the GO logo; Open Sans from godestinationservices.com.
    Shapes: surfaces and clickable cards use a 16px radius; buttons and chips are full pills. Nothing else.
-   Theme: dark only, so the particle brain can glow. */
+   Theme: dark by default, so the particle brain can glow. Light mode (html[data-theme=light]) uses a warm
+   cream page with navy dots. Colours that change with the mode are tokens: --tint for lines and hovers,
+   --glass for see-through surfaces, --shade for shadows. */
 
 @font-face {
   font-family: 'Open Sans';
@@ -37,12 +39,12 @@
 :root {
   color-scheme: dark;
   --bg: #0a1220;
-  --surface: rgb(13 23 38 / 0.74);
+  --surface: rgb(var(--glass) / 0.74);
   --surface-solid: #0f1a2b;
   --ink: #eaf1fa;
   --ink-2: #b4c3d5;
   --ink-3: #8a9db4;
-  --line: rgb(234 241 250 / 0.1);
+  --line: rgb(var(--tint) / 0.1);
   --go-blue: #3a5d83;
   --go-blue-hi: #4c74a1;
   --orange: #ed8f2b;
@@ -52,7 +54,41 @@
   --mono: 'Chivo Mono', ui-monospace, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --nav-h: 68px;
+  --side-w: 248px;
+  --tint: 234 241 250;
+  --glass: 11 19 33;
+  --bg-rgb: 10 18 32;
+  --shade: 2 8 18;
+  --orange-text: #f6b26a;
+  --blue-text: #a9c6e8;
+  --red-text: #f08b80;
+  --chart: #6e9cd2;
+  --glow-blue: 0.32;
+  --glow-orange: 0.1;
+  --current: rgb(58 93 131 / 0.45);
   /* layers: 0 giant hero words, 1 brain, 2 page content, 3 nav */
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f2e6;
+  --surface: rgb(255 253 247 / 0.78);
+  --surface-solid: #fffdf8;
+  --ink: #13233a;
+  --ink-2: #3a4c63;
+  --ink-3: #5a6b81;
+  --line: rgb(19 35 58 / 0.12);
+  --tint: 19 35 58;
+  --glass: 255 253 247;
+  --bg-rgb: 247 242 230;
+  --shade: 70 58 32;
+  --orange-text: #a4520a;
+  --blue-text: #2d5580;
+  --red-text: #b0392c;
+  --chart: #4c74a1;
+  --glow-blue: 0.14;
+  --glow-orange: 0.12;
+  --current: rgb(58 93 131 / 0.14);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -61,8 +97,8 @@ body {
   margin: 0;
   min-height: 100dvh;
   background:
-    radial-gradient(60vw 60vw at 50% 42%, rgb(58 93 131 / 0.32), transparent 62%),
-    radial-gradient(40vw 22vw at 50% 92%, rgb(237 143 43 / 0.1), transparent 70%),
+    radial-gradient(60vw 60vw at 50% 42%, rgb(58 93 131 / var(--glow-blue)), transparent 62%),
+    radial-gradient(40vw 22vw at 50% 92%, rgb(237 143 43 / var(--glow-orange)), transparent 70%),
     var(--bg);
   background-attachment: fixed;
   color: var(--ink);
@@ -82,31 +118,68 @@ img, svg { display: block; }
 
 /* ---------- brain layer ---------- */
 #brain {
-  position: fixed; inset: 0; width: 100%; height: 100%;
+  position: fixed; inset: 0 0 0 var(--side-w); width: calc(100% - var(--side-w)); height: 100%;
   z-index: 1; pointer-events: none;
 }
 .brain-fallback {
-  position: fixed; z-index: 0; left: 50%; top: 46%;
+  position: fixed; z-index: 0; left: calc(50% + var(--side-w) / 2); top: 46%;
   width: min(36vw, 260px); translate: -50% -50%; opacity: 0.9;
 }
 
-/* ---------- nav ---------- */
+/* ---------- top bar: only the light / dark mode button ---------- */
 .nav {
-  position: fixed; inset: 0 0 auto 0; z-index: 3;
+  position: fixed; top: 0; right: 0; left: var(--side-w); z-index: 3;
   height: var(--nav-h);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 clamp(16px, 4vw, 48px);
-  background: linear-gradient(to bottom, rgb(10 18 32 / 0.85), rgb(10 18 32 / 0));
+  display: flex; align-items: center; justify-content: flex-end;
+  padding: 0 clamp(16px, 3vw, 40px);
+  background: linear-gradient(to bottom, rgb(var(--bg-rgb) / 0.85), rgb(var(--bg-rgb) / 0));
+  pointer-events: none;
 }
+.nav > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
 .brand img { width: 36px; height: 36px; }
 .brand span { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
-.nav-link {
-  color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px;
-  padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line);
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-weight: 600; font-size: 14px; color: var(--ink); cursor: pointer;
+  padding: 8px 16px 8px 13px; border-radius: 999px;
+  background: rgb(var(--glass) / 0.6); border: 1px solid var(--line);
   transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
-.nav-link:hover { background: rgb(234 241 250 / 0.06); border-color: rgb(234 241 250 / 0.2); }
+.theme-btn svg { width: 18px; height: 18px; color: var(--orange); }
+.theme-btn:hover { background: rgb(var(--tint) / 0.06); border-color: rgb(var(--tint) / 0.2); }
+
+/* ---------- sidebar: the app's sections (shared with the full app preview) ---------- */
+.side {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column; gap: 28px;
+  padding: 22px 16px 18px;
+  background: rgb(var(--glass) / 0.7);
+}
+.side .brand { padding: 0 8px; }
+.side-nav { display: grid; gap: 4px; }
+.side-nav a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 999px;
+  color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 15px;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.side-nav a svg { width: 20px; height: 20px; flex: none; }
+.side-nav a:hover { background: rgb(var(--tint) / 0.05); color: var(--ink); }
+.side-nav a[aria-current='page'] { background: var(--current); color: var(--ink); }
+.side-nav a[aria-current='page'] svg { color: var(--orange); }
+.side-foot { margin-top: auto; display: grid; gap: 16px; }
+.sample-flag { margin: 0; padding: 0 8px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.me { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.me-initials {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--go-blue); color: #f4f8fc; font-size: 13px; font-weight: 700;
+}
+.me strong { display: block; font-size: 14px; }
+.me small { color: var(--ink-3); font-size: 12.5px; }
+
+body.landing .side { position: fixed; inset: 0 auto 0 0; width: var(--side-w); border-right: 1px solid var(--line); }
+body.landing main, body.landing footer { margin-left: var(--side-w); }
 
 main { position: relative; }
 
@@ -123,11 +196,12 @@ main { position: relative; }
   align-self: center;
   margin: 0;
   font-weight: 800;
-  font-size: clamp(56px, 9.6vw, 188px);
+  font-size: clamp(56px, calc((100vw - var(--side-w)) * 0.098), 176px);
   line-height: 0.9;
   letter-spacing: -0.055em;
   text-align: center;
-  color: rgb(234 241 250 / 0.8);
+  color: rgb(var(--tint) / 0.8);
+  transition: color 0.3s var(--ease);
   white-space: nowrap;
   user-select: none;
   /* the brain sits in front of the words, as in the reference */
@@ -179,12 +253,12 @@ main { position: relative; }
   height: calc(100dvh - var(--nav-h) - 28px);
   max-height: 960px;
   display: grid; grid-template-rows: auto 1fr auto;
-  background: linear-gradient(to bottom, rgb(12 21 36 / 0.58), rgb(9 16 28 / 0.78));
+  background: linear-gradient(to bottom, rgb(var(--glass) / 0.58), rgb(var(--glass) / 0.78));
   backdrop-filter: blur(16px) saturate(130%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
-  border: 1px solid rgb(234 241 250 / 0.09);
+  border: 1px solid rgb(var(--tint) / 0.09);
   border-radius: var(--radius);
-  box-shadow: inset 0 1px 0 rgb(234 241 250 / 0.07), 0 40px 120px rgb(2 8 18 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(var(--tint) / 0.07), 0 40px 120px rgb(var(--shade) / 0.55);
   overflow: hidden;
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -202,7 +276,7 @@ main { position: relative; }
   overflow-y: auto; overscroll-behavior: contain;
   padding: 18px clamp(18px, 3vw, 34px) 8px;
   display: flex; flex-direction: column; gap: 24px;
-  scrollbar-width: thin; scrollbar-color: rgb(234 241 250 / 0.18) transparent;
+  scrollbar-width: thin; scrollbar-color: rgb(var(--tint) / 0.18) transparent;
 }
 
 /* empty state: the question and four starting cards, in the middle of the panel */
@@ -213,8 +287,8 @@ main { position: relative; }
   font: inherit; color: var(--ink); cursor: pointer; text-align: left;
   display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: 12px; row-gap: 10px; align-items: start;
   padding: 16px 18px; min-height: 108px;
-  background: rgb(234 241 250 / 0.035);
-  border: 1px solid rgb(234 241 250 / 0.08); border-radius: var(--radius);
+  background: rgb(var(--tint) / 0.035);
+  border: 1px solid rgb(var(--tint) / 0.08); border-radius: var(--radius);
   transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), translate 0.25s var(--ease);
 }
 .starter svg { grid-row: 1 / span 2; width: 22px; height: 22px; color: var(--orange); margin-top: 1px; }
@@ -268,8 +342,8 @@ main { position: relative; }
   font-family: var(--mono); font-size: 12px; font-weight: 500;
   padding: 2px 10px; border-radius: 999px;
 }
-.state-on { background: rgb(237 143 43 / 0.16); color: #f6b26a; }
-.state-off { background: rgb(234 241 250 / 0.07); color: var(--ink-3); }
+.state-on { background: rgb(237 143 43 / 0.16); color: var(--orange-text); }
+.state-off { background: rgb(var(--tint) / 0.07); color: var(--ink-3); }
 
 .sources { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-3); font-family: var(--mono); font-size: 12px; }
 .sources span { display: inline-flex; align-items: center; gap: 6px; }
@@ -292,8 +366,8 @@ main { position: relative; }
   display: grid; gap: 6px;
   margin: 6px clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px);
   padding: 14px 14px 10px 18px;
-  background: rgb(5 10 19 / 0.7);
-  border: 1px solid rgb(234 241 250 / 0.1); border-radius: var(--radius);
+  background: rgb(var(--glass) / 0.7);
+  border: 1px solid rgb(var(--tint) / 0.1); border-radius: var(--radius);
   transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .composer:focus-within { border-color: rgb(237 143 43 / 0.65); box-shadow: 0 0 0 4px rgb(237 143 43 / 0.08); }
@@ -323,7 +397,31 @@ footer {
   color: var(--ink-3); font-size: 13px;
 }
 
+/* ---------- light mode details ---------- */
+html[data-theme='light'] .hero-word { color: rgb(58 93 131 / 0.62); }
+html[data-theme='light'] .panel {
+  background: linear-gradient(to bottom, rgb(255 253 247 / 0.66), rgb(255 252 244 / 0.86));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 30px 90px rgb(70 58 32 / 0.14);
+}
+html[data-theme='light'] .composer { background: rgb(255 255 255 / 0.85); }
+html[data-theme='light'] .starter { background: rgb(255 255 255 / 0.55); }
+html[data-theme='light'] .starter:hover { background: rgb(58 93 131 / 0.1); }
+html[data-theme='light'] .chip { background: rgb(58 93 131 / 0.1); }
+html[data-theme='light'] .chip:hover { background: rgb(58 93 131 / 0.18); }
+
 /* ---------- small screens ---------- */
+@media (max-width: 899px) {
+  :root { --side-w: 0px; --nav-h: 60px; }
+  .side { flex-direction: row; align-items: center; gap: 12px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; }
+  body.landing .side { inset: 0 0 auto 0; width: auto; height: var(--nav-h); border-right: 0; border-bottom: 1px solid var(--line); padding-right: 84px; background: rgb(var(--bg-rgb) / 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .side .brand span, .side-foot { display: none; }
+  .side-nav { display: flex; gap: 4px; }
+  .side-nav a { padding: 8px 12px; white-space: nowrap; font-size: 14px; }
+  /* the button sits at the right end of the scrolling section bar; links fade out under it */
+  .nav { left: auto; width: auto; padding: 0 10px 0 30px; z-index: 4; background: linear-gradient(to right, rgb(var(--bg-rgb) / 0), rgb(var(--bg-rgb)) 26px); }
+  .theme-btn { padding: 9px; background: rgb(var(--bg-rgb)); }
+  .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 @media (max-width: 767px) {
   .hero { grid-template-rows: 1fr auto; }
   .hero-word { white-space: normal; font-size: clamp(52px, 17vw, 96px); text-align: left; translate: 0 18vh; }

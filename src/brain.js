@@ -3,7 +3,7 @@
 // travel between areas.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Points,
-  ShaderMaterial, AdditiveBlending, Color, Vector3, Vector4, Group,
+  ShaderMaterial, AdditiveBlending, NormalBlending, Color, Vector3, Vector4, Group,
 } from 'three';
 
 // ---------- small helpers ----------
@@ -316,6 +316,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3 uAccent;
   uniform vec3 uHot;
   uniform float uThink;
+  uniform float uInk; // 1 in dark mode; lower in light mode, where dots are painted dark over each other
   varying float vBright;
   varying float vFire;
   varying float vSpark;
@@ -332,7 +333,7 @@ const fragmentShader = /* glsl */ `
     col = mix(col, uAccent, vSpark);
     col = mix(col, mix(uAccent, uHot, vFire * vFire), vFire);
     float glow = 1.0 + uThink * 0.15;
-    gl_FragColor = vec4(col * glow, (a * vAlpha * (0.3 + 0.7 * vBright) * (0.45 + 0.55 * vLight) + vFire * 0.5) * vFacing);
+    gl_FragColor = vec4(col * glow, (a * vAlpha * (0.3 + 0.7 * vBright) * (0.45 + 0.55 * vLight) + vFire * 0.5) * vFacing * uInk);
   }
 `;
 
@@ -393,11 +394,17 @@ export function createBrainScene(canvas, opts = {}) {
   const small = window.matchMedia('(max-width: 767px)').matches;
   const brainData = buildBrain(small ? 46000 : 120000);
   const fires = Array.from({ length: FIRES }, () => new Vector4(0, 0, 0, -99));
+  // Dark mode: glowing warm-white dots added on top of each other. Light mode: dark navy dots painted
+  // over a cream page, GO blue in the grooves, deeper orange for activity.
+  const PALETTE = {
+    dark: { uLight: '#f7efd9', uDeep: '#3A5D83', uAccent: '#ED8F2B', uHot: '#fff4cf', ink: 1 },
+    light: { uLight: '#0f2440', uDeep: '#4f739c', uAccent: '#e8801a', uHot: '#f2a03f', ink: 1 },
+  };
   const colors = {
-    uLight: { value: new Color('#f7efd9') }, // warm, slightly yellow white
-    uDeep: { value: new Color('#3A5D83') }, // GO blue in the grooves
-    uAccent: { value: new Color('#ED8F2B') }, // GO orange for activity
-    uHot: { value: new Color('#fff4cf') },
+    uLight: { value: new Color(PALETTE.dark.uLight) }, // warm, slightly yellow white
+    uDeep: { value: new Color(PALETTE.dark.uDeep) }, // GO blue in the grooves
+    uAccent: { value: new Color(PALETTE.dark.uAccent) }, // GO orange for activity
+    uHot: { value: new Color(PALETTE.dark.uHot) },
   };
   const uniforms = {
     uTime: { value: 0 },
@@ -408,6 +415,7 @@ export function createBrainScene(canvas, opts = {}) {
     uMouse: { value: new Vector3(99, 99, 0) },
     uMouseStrength: { value: 0 },
     uFire: { value: fires },
+    uInk: { value: 1 },
     ...colors,
   };
   const material = new ShaderMaterial({
@@ -519,6 +527,12 @@ export function createBrainScene(canvas, opts = {}) {
     setProgress(p) { state.progress = Math.min(1, Math.max(0, p)); },
     setThinking(on) { state.thinking = on; if (on) nextFire = 0; },
     setActive(on) { active = on; },
+    setTheme(light) {
+      const p = light ? PALETTE.light : PALETTE.dark;
+      for (const k of ['uLight', 'uDeep', 'uAccent', 'uHot']) colors[k].value.set(p[k]);
+      uniforms.uInk.value = p.ink;
+      for (const m of [material, signalMaterial]) { m.blending = light ? NormalBlending : AdditiveBlending; m.needsUpdate = true; }
+    },
     setPointer(x, y, inside) { state.pointer.x = x; state.pointer.y = y; state.pointer.inside = inside; },
     dispose() { cancelAnimationFrame(raf); ro.disconnect(); brainData.geometry.dispose(); signals.dispose(); material.dispose(); signalMaterial.dispose(); renderer.dispose(); },
   };

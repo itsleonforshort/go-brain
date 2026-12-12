@@ -6,6 +6,10 @@ The front page is a brain made of more than 100,000 particles. It turns slowly, 
 
 ![GO Brain home page](docs/screenshots/hero.jpg)
 
+Every page has a light mode and a dark mode. The button at the top switches between them, and the choice is remembered.
+
+![GO Brain home page in light mode](docs/screenshots/hero-light.jpg)
+
 ## Features
 
 | | |
@@ -43,7 +47,8 @@ src/
   brain.js               the particle brain and its activity (three.js and GLSL)
   chat.js                the Ask GO chat
   answers.js             the questions Ask GO understands and their answers
-  styles.css             GO colours, type and layout
+  styles.css             GO colours, type, layout and the light and dark themes
+  theme.js               the light and dark mode button
 assets/                  the GO logo
 build.mjs                builds dist/index.html and dist/app.html
 test-answers.mjs         checks that each question gets the right answer

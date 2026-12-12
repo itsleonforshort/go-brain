@@ -6,20 +6,37 @@
 <meta name="color-scheme" content="dark">
 <title>GO Brain</title>
 <link rel="icon" href="{{MARK}}">
+<script>try{if(localStorage.getItem('go-brain-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <style>{{CSS}}</style>
 </head>
-<body>
+<body class="landing">
 <canvas id="brain" aria-hidden="true"></canvas>
 <img class="brain-fallback" src="{{MARK}}" alt="" hidden>
 
-<header class="nav">
+<aside class="side" aria-label="GO Brain">
   <a class="brand" href="#top"><img src="{{MARK}}" alt="GO Destinations" width="36" height="36"><span>GO Brain</span></a>
-  <a class="nav-link" href="#ask">Ask GO</a>
+  <nav class="side-nav" aria-label="Sections">
+    <a href="#ask" aria-current="page">{{icon:chat-circle-dots}}<span>Ask GO</span></a>
+    <a href="{{APP}}#dashboards">{{icon:chart-bar}}<span>Dashboards</span></a>
+    <a href="{{APP}}#automations">{{icon:pulse}}<span>Automations</span></a>
+    <a href="{{APP}}#hq">{{icon:users-three}}<span>AI HQ</span></a>
+    <a href="{{APP}}#requests">{{icon:kanban}}<span>Requests</span></a>
+    <a href="{{APP}}#guides">{{icon:book-open-text}}<span>Guides</span></a>
+    <a href="{{APP}}#log">{{icon:list-magnifying-glass}}<span>Question log</span></a>
+  </nav>
+  <div class="side-foot">
+    <p class="sample-flag">Preview of the finished app. Every number and name is sample data.</p>
+    <div class="me"><span class="me-initials" aria-hidden="true">LE</span><span><strong>Leon</strong><small>Admin</small></span></div>
+  </div>
+</aside>
+
+<header class="nav">
+  <button type="button" class="theme-btn" id="theme"></button>
 </header>
 
 <main>
   <section class="hero" id="top">
-    <h1 class="hero-word">hello, i'm go brain<span class="dots" aria-hidden="true">...</span></h1>
+    <h1 class="hero-word">Hello, i'm GO brain<span class="dots" aria-hidden="true">...</span></h1>
     <div class="hero-copy">
       <a class="btn-primary" href="#ask">Ask GO {{icon:arrow-down}}</a>
     </div>
