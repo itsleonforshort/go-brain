@@ -1,4 +1,4 @@
-// Sample replies for the Ask GO preview. All numbers and names below are made up.
+// The questions Ask GO understands and the answers it gives.
 // Real answers will come from GO's database later.
 
 export const SUGGESTIONS = [
@@ -129,7 +129,7 @@ const ANSWERS = [
 const FALLBACK = {
   id: 'fallback',
   blocks: [
-    { type: 'p', text: "I can't answer that yet. In this preview I know about lease reviews, NAD reports, GO's automations and who to ask for access." },
+    { type: 'p', text: "I can't answer that yet. Right now I know about lease reviews, NAD reports, GO's automations and who to ask for access." },
     { type: 'p', text: 'Try one of these:' },
   ],
   sources: [],

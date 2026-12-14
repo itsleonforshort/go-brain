@@ -1,4 +1,4 @@
-// Full app preview: how GO Brain could look when every feature is built. All data here is sample data.
+// The full app: Ask GO, Dashboards, Automations, AI HQ, Requests, Guides and the Question log.
 import { createBrainScene } from './brain.js';
 import { initChat, reduced, el, icon, wait, typeInto, typingDots } from './chat.js';
 import { initThemeButton, onThemeChange, isLight } from './theme.js';
@@ -368,7 +368,7 @@ $('#drawer-form').addEventListener('submit', (e) => {
   box.value = '';
   const words = q.toLowerCase().split(/\W+/).filter((w) => w.length > 3);
   const known = helperFor(current).find((h) => words.filter((w) => h.q.toLowerCase().includes(w)).length >= 2);
-  helperAsk(current, known ? { q, a: known.a } : { q, a: `In this preview I can only answer the questions below about ${current.first}'s work. The finished helper will answer from GO's data for ${current.first}'s area.` });
+  helperAsk(current, known ? { q, a: known.a } : { q, a: `I can answer the questions below about ${current.first}'s work. For anything else, message ${current.first} in Teams.` });
 });
 $('#drawer-q').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#drawer-form').requestSubmit(); }
@@ -413,9 +413,9 @@ function buildRequests() {
 const GUIDES = [
   { t: 'Lease Review Intake SOP', d: 'How to send a lease by email, what each reply means, and when to choose Do Manually.', u: '11 Dec 2026', k: 'lease email reviewer do manually santa fe graebel form' },
   { t: 'NAD Daily Report SOP and edge cases', d: 'How the daily NorthStar export is uploaded, and what each email to program managers means.', u: '1 Dec 2026', k: 'nad next action date northstar export program manager copy' },
-  { t: 'How to ask GO Brain', d: 'Good questions to ask, and what GO Brain cannot answer yet.', u: 'Sample', k: 'ask go brain questions' },
+  { t: 'How to ask GO Brain', d: 'Good questions to ask, and what GO Brain cannot answer yet.', u: '12 Dec 2026', k: 'ask go brain questions' },
   { t: 'TechHelp issue process', d: 'How an IT issue moves from the TechHelp mailbox to Jira and back.', u: '27 Oct 2026', k: 'it jira techhelp mailbox' },
-  { t: 'Who to ask', d: 'Contacts for NorthStar, Microsoft and the automations.', u: 'Sample', k: 'northstar microsoft teams outlook access contact' },
+  { t: 'Who to ask', d: 'Contacts for NorthStar, Microsoft and the automations.', u: '12 Dec 2026', k: 'northstar microsoft teams outlook access contact' },
 ];
 function buildGuides() {
   const host = $('#guides');

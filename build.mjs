@@ -35,7 +35,7 @@ for (const p of PAGES) {
   mkdirSync(path.join(here, 'dist'), { recursive: true });
   p.out.forEach((o, i) => {
     const out = path.resolve(here, o);
-    // the landing page's sidebar links open the full app next to it: app.html in dist, the preview file in the project folder
+    // the landing page's sidebar links open the full app next to it: app.html in dist, the full app file in the project folder
     // and the full app's Home link opens the home page next to it
     writeFileSync(out, p.app ? html.replaceAll('{{APP}}', p.app[i]) : html.replaceAll('{{HOME}}', p.home[i]));
     console.log('written', out, Math.round(html.length / 1024) + ' KB');

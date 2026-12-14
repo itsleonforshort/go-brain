@@ -1,4 +1,4 @@
-// The Ask GO chat: renders questions and the sample answers. Used by the landing page and the app preview.
+// The Ask GO chat: renders questions and answers. Used by the home page and the full app.
 import { STARTERS, findAnswer } from './answers.js';
 import iconLease from '@phosphor-icons/core/assets/regular/file-text.svg';
 import iconNad from '@phosphor-icons/core/assets/regular/calendar-check.svg';

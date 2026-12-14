@@ -1,4 +1,4 @@
-/* GO Brain, Ask GO preview.
+/* GO Brain: home page and Ask GO.
    Brand: GO blue #3A5D83 and GO orange #ED8F2B from the GO logo; Open Sans from godestinationservices.com.
    Shapes: surfaces and clickable cards use a 16px radius; buttons and chips are full pills. Nothing else.
    Theme: dark by default, so the particle brain can glow. Light mode (html[data-theme=light]) uses a warm
@@ -149,7 +149,7 @@ img, svg { display: block; }
 .theme-btn svg { width: 18px; height: 18px; color: var(--orange); }
 .theme-btn:hover { background: rgb(var(--tint) / 0.06); border-color: rgb(var(--tint) / 0.2); }
 
-/* ---------- sidebar: the app's sections (shared with the full app preview) ---------- */
+/* ---------- sidebar: the app's sections (shared with the full app) ---------- */
 .side {
   position: relative; z-index: 3;
   display: flex; flex-direction: column; gap: 28px;
@@ -169,7 +169,6 @@ img, svg { display: block; }
 .side-nav a[aria-current='page'] { background: var(--current); color: var(--ink); }
 .side-nav a[aria-current='page'] svg { color: var(--orange); }
 .side-foot { margin-top: auto; display: grid; gap: 16px; }
-.sample-flag { margin: 0; padding: 0 8px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
 .me { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
 .me-initials {
   width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;

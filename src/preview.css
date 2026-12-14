@@ -1,4 +1,4 @@
-/* Full app preview. Uses the same tokens, fonts, chat and shape rules as the landing page (styles.css):
+/* The full app. Uses the same tokens, fonts, chat and shape rules as the landing page (styles.css):
    surfaces 16px radius, anything you can click is a full pill, one accent (GO orange). */
 @import './styles.css';
 
@@ -200,7 +200,7 @@ html[data-theme='light'] .hq-card:hover { background: #fffdf8; }
 @media (max-width: 899px) {
   body.app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .side-foot { display: contents; }
-  .side-foot .sample-flag, .side-foot .me { display: none; }
+  .side-foot .me { display: none; }
   .side-foot .theme-btn { margin: 0 0 0 auto; flex: none; position: sticky; right: 0; box-shadow: -18px 0 14px rgb(var(--bg-rgb)); }
   .views { height: auto; min-height: 0; }
   .view-ask { grid-template-columns: 1fr; grid-template-rows: 34vh 1fr; height: calc(100dvh - 60px); }

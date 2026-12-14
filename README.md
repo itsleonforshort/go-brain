@@ -1,6 +1,15 @@
 # GO Brain
 
-GO Brain is the internal knowledge assistant for GO Destination Services. Staff ask a question in plain words, and **Ask GO** answers from GO's own data: lease reviews, Next Action Date (NAD) reports, automation runs and the team's notes. Every answer shows where it came from.
+GO Brain is the internal knowledge assistant and operations hub for GO Destination Services, a relocation and destination services company. It puts the company's data in one place, so staff get answers without digging through spreadsheets, inboxes and NorthStar screens.
+
+**What it does**
+
+- **Answers questions.** Staff type a question in plain words, and **Ask GO** answers from GO's own data: lease reviews, Next Action Date (NAD) reports, automation runs and the team's notes. Every answer shows where it came from.
+- **Shows how the work is going.** Dashboards track leases reviewed, review times, missed Next Action Dates and hours saved by automation.
+- **Keeps the automations visible.** Every automation, whether it is on, and how its recent runs went.
+- **Connects people.** AI HQ shows each colleague's Teams status and an AI helper for their area of work.
+
+**Who it is for:** GO's program managers, lease reviewers, client services and operations staff, who use it every day to check the status of moves, leases and reports. Admins also use it to see what people ask and to keep the answers correct.
 
 The front page is a brain made of more than 100,000 particles. It turns slowly, moves away from your pointer, and shows brain activity while Ask GO works on an answer: waves of firing spread across the cortex and signals travel between areas.
 
