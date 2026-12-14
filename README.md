@@ -1,34 +1,22 @@
 # GO Brain
 
-GO Brain is the internal knowledge assistant and operations hub for GO Destination Services, a relocation and destination services company. It puts the company's data in one place, so staff get answers without digging through spreadsheets, inboxes and NorthStar screens.
+GO Brain is an internal knowledge assistant and operations hub that I built for GO Destination Services, a relocation and destination services company. It brings the company's data into one place, so staff can get answers without searching through spreadsheets, inboxes and internal systems.
 
-**What it does**
-
-- **Answers questions.** Staff type a question in plain words, and **Ask GO** answers from GO's own data: lease reviews, Next Action Date (NAD) reports, automation runs and the team's notes. Every answer shows where it came from.
-- **Shows how the work is going.** Dashboards track leases reviewed, review times, missed Next Action Dates and hours saved by automation.
-- **Keeps the automations visible.** Every automation, whether it is on, and how its recent runs went.
-- **Connects people.** AI HQ shows each colleague's Teams status and an AI helper for their area of work.
-
-**Who it is for:** GO's program managers, lease reviewers, client services and operations staff, who use it every day to check the status of moves, leases and reports. Admins also use it to see what people ask and to keep the answers correct.
-
-The front page is a brain made of more than 100,000 particles. It turns slowly, moves away from your pointer, and shows brain activity while Ask GO works on an answer: waves of firing spread across the cortex and signals travel between areas.
+At its core, GO Brain delivers analytics and reporting for the company from a single plain-language question. I connected it directly to the company's custom CRM through its website API and its database, so answers come from live company data. Staff type a question, and the **Ask GO** assistant answers from that data: lease reviews, Next Action Date reports, automation runs and team notes. A report that once meant pulling numbers together by hand from several sources now comes back in seconds, with tables, lists and the source of every answer. This is far faster than doing the work by hand and frees staff for higher-value work. Program managers, lease reviewers, client services and operations staff use it every day to check the status of moves, leases and reports. Admins can see what people asked and mark answers that were wrong, so the answers stay correct.
 
 ![GO Brain home page](docs/screenshots/hero.jpg)
-
-Every page has a light mode and a dark mode. The button at the top switches between them, and the choice is remembered.
-
-![GO Brain home page in light mode](docs/screenshots/hero-light.jpg)
 
 ## Features
 
 | | |
 |---|---|
-| **Ask GO** | Chat with GO's data. Answers come with tables, lists and their sources, and suggest a next question. |
-| **Dashboards** | Leases reviewed per month, average review time, missed Next Action Dates and hours saved, with hover details. |
-| **Automations** | Every automation, whether it is on, and how its last 20 runs went. |
-| **AI HQ** | One character for each employee, showing their Microsoft Teams status. Click one to chat with that person's AI helper. |
-| **Requests** | A board of automation requests, from idea to live. |
-| **Guides** | Searchable SOPs and how-to guides. |
+| **Ask GO** | A chat that answers questions with tables, lists and sources, and suggests a next question. |
+| **CRM integration** | Connects to the company's custom CRM through its website API and database, which supplies the data behind every answer and dashboard. |
+| **Dashboards** | Tracks leases reviewed per month, average review time, missed Next Action Dates and hours saved by automation. |
+| **Automations** | Shows every automation, whether it is on, and how its last 20 runs went. |
+| **AI HQ** | Shows each colleague's Microsoft Teams status and gives each one an AI helper for their area of work. |
+| **Requests** | A board that follows automation requests from idea to live. |
+| **Guides** | A searchable library of SOPs and how-to guides. |
 | **Question log** | What people asked, what was answered and what was marked wrong. |
 
 ![Ask GO](docs/screenshots/ask-go.jpg)
@@ -36,6 +24,12 @@ Every page has a light mode and a dark mode. The button at the top switches betw
 | Dashboards | AI HQ |
 |---|---|
 | ![Dashboards](docs/screenshots/dashboards.jpg) | ![AI HQ](docs/screenshots/ai-hq.jpg) |
+
+## The particle brain
+
+The home page shows a 3D brain made of more than 100,000 particles. It reacts to the mouse and shows "brain activity" while Ask GO works on an answer. The brain is generated in code, with no 3D model file. Each page builds into a single file that works offline and has light and dark modes.
+
+![GO Brain home page in light mode](docs/screenshots/hero-light.jpg)
 
 ## Built with
 
@@ -81,6 +75,10 @@ node test-answers.mjs
 - Every answer is read once, in full, by screen readers.
 - With "reduce motion" switched on in the system, the brain stays still and nothing scrolls on its own.
 - Buttons, question cards, the chat and the AI helper panel all work with the keyboard.
+
+## Note
+
+This project is confidential to the company, so I have deliberately removed the other files from this repository, including the CRM connection. What is shown here is a limited public version.
 
 ## Credits
 
