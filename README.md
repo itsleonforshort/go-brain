@@ -80,6 +80,10 @@ node test-answers.mjs
 
 This project is confidential to the company, so I have deliberately removed the other files from this repository, including the CRM connection. What is shown here is a limited public version.
 
+## Licence
+
+All rights reserved. The code can be viewed here, but it may not be copied, changed or used without written permission. See `LICENSE`.
+
 ## Credits
 
 three.js (MIT), Phosphor Icons (MIT), Open Sans and Chivo Mono (SIL Open Font License). The GO name and logo belong to GO Destination Services.
